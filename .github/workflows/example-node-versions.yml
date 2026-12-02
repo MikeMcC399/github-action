@@ -16,10 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         node:
-          - 22
-          - 24
-          - 26
           - 27
+          - 28-nightly
     name: Cypress E2E on Node.js ${{ matrix.node }}
     steps:
       - name: Checkout
@@ -29,7 +27,10 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
+          check-latest: true
           allow-alpha: true
+      - run: node -v
+      - run: npm -v
 
       - name: Cypress tests
         uses: ./ # if copying, replace with cypress-io/github-action@v7
