@@ -16,10 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         node:
-          - 22
-          - 24
-          - 26
           - latest
+          - 27
+          - 28-nightly
     name: Cypress E2E on Node.js ${{ matrix.node }}
     steps:
       - name: Checkout
@@ -29,6 +28,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
+          check-latest: true
+          allow-alpha: true
       - if: matrix.node == 'latest'
         # test with bundled version of npm, except for with Node.js latest
         run: npm install -g npm@latest
