@@ -33,6 +33,8 @@ jobs:
         with:
           version: 12
 
+      - run: pnpm --version
+
         # See https://github.com/actions/setup-node
       - name: Install Node.js
         uses: actions/setup-node@v7
@@ -40,6 +42,7 @@ jobs:
           node-version-file: '.node-version'
           cache: pnpm
           cache-dependency-path: examples/basic-pnpm/pnpm-lock.yaml
+
 
       - name: Cypress tests
         uses: ./ # if copying, replace with cypress-io/github-action@v7
