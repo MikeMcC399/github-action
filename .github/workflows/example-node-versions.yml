@@ -28,8 +28,8 @@ jobs:
         # https://github.com/actions/setup-node
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
           allow-alpha: true
+          node-version: ${{ matrix.node }}
 
       - name: Cypress tests
         uses: ./ # if copying, replace with cypress-io/github-action@v7

@@ -38,6 +38,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
+          allow-alpha: true
           node-version-file: '.node-version'
           cache: pnpm
           cache-dependency-path: examples/start-and-pnpm-workspaces/pnpm-lock.yaml
@@ -89,6 +90,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
+          allow-alpha: true
           node-version-file: '.node-version'
           cache: pnpm
           cache-dependency-path: examples/start-and-pnpm-workspaces/pnpm-lock.yaml
