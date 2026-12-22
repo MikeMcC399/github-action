@@ -16,7 +16,8 @@ jobs:
       matrix:
         node:
           - 24
-          - 25
+          - 26
+          - 27
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -30,6 +31,7 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: yarn
           cache-dependency-path: examples/yarn-modern/yarn.lock
+          allow-alpha: true
       - name: Reinstall Corepack # actions/setup-node may have replaced Corepack with an older version
         run: |
           npm install -g corepack
